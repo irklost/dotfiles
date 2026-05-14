@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import zipfile
+import sys
+
+
+def main():
+    cwd = Path.cwd()
+    dir = cwd / sys.argv[1] if len(sys.argv) > 1 else cwd
+    print(dir)
+    root = Path(dir).resolve()
+    buf = []
+    # recursive = kwargs.get("r", False)
+    for path in root.glob("*.zip"):
+        buf.append(path)
+
+    for path in buf:
+        try:
+            with zipfile.ZipFile(path, 'r') as zip_ref:
+                print(f"Unzipping {path.name} to {dir}...")
+                zip_ref.extractall(dir)
+            print("Success!")
+        except zipfile.BadZipFile:
+            print("Error: The file is not a valid zip archive.")
+
+
+if __name__ == "__main__":
+    main()
