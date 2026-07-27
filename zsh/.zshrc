@@ -204,6 +204,10 @@ alias valgrind='valgrind --tool=memcheck --leak-check=full --show-reachable=yes 
 ## For brew (macOS)
 alias brewup='brew update && brew upgrade && brew cleanup'
 
+
+# Xcode Command Line Tools Update
+alias xcodeup='sudo rm -rf /Library/Developer/CommandLineTools && xcode-select --install'
+
 # VLC
 
 alias vlc='/Applications/VLC.app/Contents/MacOS/VLC --play-and-pause &'
