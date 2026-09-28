@@ -178,7 +178,7 @@ alias rm='rm -iv'
 alias cp='cp -iv'
 alias mv='mv -iv'
 
-# Extras
+# yt-dlp
 alias yt-dlp='yt-dlp \
   --cookies-from-browser firefox \
   -P "~/Music" \
