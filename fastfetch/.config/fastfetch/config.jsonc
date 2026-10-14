@@ -26,14 +26,7 @@
         }
     },
     "modules": [
-        {
-            "type": "title",
-            "color": {
-                "user": "green",
-                "at": "red",
-                "host": "blue"
-            }
-        },
+        "host",
         "separator",
         "os",
         "kernel",

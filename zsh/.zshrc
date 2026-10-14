@@ -19,9 +19,9 @@ fi
 
 # Auto-run fastfetch on start-up
 # fastfetch: https://github.com/fastfetch-cli/fastfetch
-if command -v fastfetch &>/dev/null; then
-    fastfetch
-fi
+#if command -v fastfetch &>/dev/null; then
+#    fastfetch
+#fi
 
 eval $(ssh-agent)
 
