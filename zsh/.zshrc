@@ -104,10 +104,10 @@ export XDG_CONFIG_DIRS="/etc/xdg"
 unalias -a
 
 # zoxide: https://github.com/ajeetdsouza/zoxide
-if command -v zoxide &>/dev/null; then
-    eval "$(zoxide init $(basename "$SHELL"))"
-    alias cd='z'
-fi
+#if command -v zoxide &>/dev/null; then
+#    eval "$(zoxide init $(basename "$SHELL"))"
+#    alias cd='z'
+#fi
 
 # Get OS type (Linux, Darwin/macOS, etc.)
 OS="$(uname -s)"
@@ -123,9 +123,9 @@ if [ "$OS" = "Darwin" ]; then
 fi
 
 # lsd: https://github.com/lsd-rs/lsd
-if command -v lsd &>/dev/null; then
-    alias ls='lsd'
-fi
+#if command -v lsd &>/dev/null; then
+#    alias ls='lsd'
+#fi
 
 # ls
 alias l='ls -l'
@@ -135,14 +135,14 @@ alias la='ls -lAh'
 
 
 # eza: https://github.com/eza-community/eza
-if command -v eza &>/dev/null; then
-    alias tree='eza -TR --classify=always --color=always --icons=always --absolute=off'
-fi
+#if command -v eza &>/dev/null; then
+#    alias tree='eza -TR --classify=always --color=always --icons=always --absolute=off'
+#fi
 
 # bat: https://github.com/sharkdp/bat
-if command -v bat &>/dev/null; then
-    alias cat='bat'
-fi
+#if command -v bat &>/dev/null; then
+#    alias cat='bat'
+#fi
 
 # fzf: https://github.com/junegunn/fzf
 if command -v fzf &>/dev/null; then
@@ -151,14 +151,14 @@ if command -v fzf &>/dev/null; then
 fi
 
 # fd: https://github.com/sharkdp/fd
-if command -v fd &>/dev/null; then
-    alias find='fd'
-fi
+#if command -v fd &>/dev/null; then
+#    alias find='fd'
+#fi
 
 # ripgrep: https://github.com/BurntSushi/ripgrep
-if command -v rg &>/dev/null; then
-    alias rg="rg --hidden --smart-case --glob='!.git/' --no-search-zip --trim --colors=line:fg:black --colors=line:style:bold --colors=path:fg:magenta --colors=match:style:nobold"
-fi
+#if command -v rg &>/dev/null; then
+#    alias rg="rg --hidden --smart-case --glob='!.git/' --no-search-zip --trim --colors=line:fg:black --colors=line:style:bold --colors=path:fg:magenta --colors=match:style:nobold"
+#fi
 
 # Disk space
 alias df='df -h'
@@ -179,26 +179,27 @@ alias cp='cp -iv'
 alias mv='mv -iv'
 
 # yt-dlp
-alias yt-dlp='yt-dlp \
-  --cookies-from-browser firefox \
-  -P "~/Music" \
-  -x \
-  --audio-format mp3 \
-  --audio-quality 0 \
-  -o "%(uploader)s_%(playlist)s/%(title)s.%(ext)s" \
-  --embed-metadata \
-  --parse-metadata "%(title)s:%(meta_title)s" \
-  --parse-metadata "%(uploader)s:%(meta_artist)s" \
-  --parse-metadata "%(playlist)s:%(meta_album)s" \
-  --parse-metadata "%(playlist_index)s:%(meta_track)s" \
-  -i \
-  --limit-rate 2M \
-  --retries 10 \
-  --sleep-interval 2 \
-  --max-sleep-interval 5 \
-  --concurrent-fragments 4'
+#alias yt-dlp='yt-dlp \
+#  --cookies-from-browser firefox \
+#  -P "~/Music" \
+#  -x \
+#  --audio-format mp3 \
+#  --audio-quality 0 \
+#  -o "%(uploader)s_%(playlist)s/%(title)s.%(ext)s" \
+#  --embed-metadata \
+#  --parse-metadata "%(title)s:%(meta_title)s" \
+#  --parse-metadata "%(uploader)s:%(meta_artist)s" \
+#  --parse-metadata "%(playlist)s:%(meta_album)s" \
+#  --parse-metadata "%(playlist_index)s:%(meta_track)s" \
+#  -i \
+#  --limit-rate 2M \
+#  --retries 10 \
+#  --sleep-interval 2 \
+#  --max-sleep-interval 5 \
+#  --concurrent-fragments 4'
 
-alias valgrind='valgrind --tool=memcheck --leak-check=full --show-reachable=yes --error-exitcode=1'
+
+#alias valgrind='valgrind --tool=memcheck --leak-check=full --show-reachable=yes --error-exitcode=1'
 
 # Package Management
 ## For brew (macOS)
@@ -263,11 +264,3 @@ fpath=($HOME/.docker/completions $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
